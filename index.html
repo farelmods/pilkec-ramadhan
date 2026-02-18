@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuk Puasa Bareng - Gabung Grup WA</title>
+    <meta name="description" content="Semangat Ramadhan bersama Yuk Puasa Bareng. Gabung komunitas kami sekarang!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-dark: #020617;
+            --bg-card: #0f172a;
+            --primary: #fbbf24;
+            --primary-glow: #f59e0b;
+            --accent: #38bdf8;
+            --text-light: #f1f5f9;
+            --text-dim: #94a3b8;
+            --wa-green: #25D366;
+            
+            --container-width: 1100px; /* Lebar container dibatik agar rapi */
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden; /* Mencegah scroll horizontal */
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- BACKGROUND STARS --- */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        .moon-glow {
+            position: absolute;
+            top: 10%; right: 10%;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            width: 90%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px; /* Padding kiri kanan lebih lega */
+        }
+
+        /* Section spacing rapi */
+        section {
+            padding: 80px 0; 
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px; /* Jarak judul ke konten lebih jauh */
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center; /* Teks tombol rata tengah */
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, var(--primary), var(--primary-glow));
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fff;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: none;
+            font-size: 1rem;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 0;
+            z-index: 100;
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap; /* Mencegah logo turun baris */
+        }
+        .logo i { color: var(--primary); }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-menu a {
+            font-weight: 500;
+            color: var(--text-dim);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px; /* Kompensasi fixed header */
+            padding-bottom: 60px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 span {
+            color: var(--primary);
+            display: block;
+            font-family: 'Amiri', serif;
+            font-style: italic;
+            font-size: 4rem;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 30px;
+            max-width: 480px;
+            padding-left: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* Lantern CSS (Disederhanakan agar tidak berantakan) */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .lantern-wrapper {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        .lantern {
+            width: 160px; height: 220px;
+            background: linear-gradient(135deg, #f59e0b, #b45309);
+            border-radius: 50px 50px 20px 20px;
+            box-shadow: 0 0 60px rgba(245, 158, 11, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .lantern::before {
+            content:''; position: absolute; top: -15px; left: 50%;
+            transform: translateX(-50%); width: 30px; height: 15px; background: #78350f;
+        }
+        .lantern-light {
+            width: 100px; height: 120px;
+            background: radial-gradient(circle, #fff 0%, transparent 80%);
+            border-radius: 50%;
+            animation: pulse 3s infinite alternate;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes pulse { 0% { opacity: 0.6; } 100% { opacity: 1; } }
+
+        /* --- CARDS (Features & Tips) --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Pastikan tinggi kartu sama */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Style Khusus Kartu Fitur (Icon) */
+        .feature-card {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .icon-box {
+            width: 70px; height: 70px;
+            background: rgba(251, 191, 36, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 1.8rem;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 10px; color: #fff; }
+        .feature-card p { color: var(--text-dim); font-size: 0.95rem; }
+
+        /* Style Khusus Kartu Tips (Gambar) */
+        .tip-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            background-color: #1e293b;
+        }
+        .tip-img img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .tip-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .tip-content h3 { font-size: 1.2rem; margin-bottom: 10px; color: #fff; }
+        .tip-content p { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+        .tip-link { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-top: auto; }
+
+        /* --- QUOTE SECTION --- */
+        .quote-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: var(--radius);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .translation { font-size: 1.1rem; color: var(--text-dim); font-style: italic; max-width: 800px; margin: 0 auto; }
+
+        /* --- CTA BOX --- */
+        .cta-box {
+            background: rgba(37, 211, 102, 0.05);
+            border: 1px solid rgba(37, 211, 102, 0.2);
+            border-radius: var(--radius);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .cta-box h2 { font-size: 2rem; margin-bottom: 15px; }
+        .cta-box p { max-width: 600px; margin: 0 auto 30px; color: var(--text-dim); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 80px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand h2 { color: var(--primary); margin-bottom: 15px; }
+        .footer-brand p { color: var(--text-dim); max-width: 300px; margin-bottom: 20px; }
+        .social-icons a {
+            display: inline-flex; width: 36px; height: 36px;
+            background: rgba(255,255,255,0.1); border-radius: 50%;
+            align-items: center; justify-content: center; margin-right: 10px;
+            transition: var(--transition);
+        }
+        .social-icons a:hover { background: var(--primary); color: #000; }
+        
+        .copyright {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero-desc { border-left: none; border-bottom: 3px solid var(--primary); padding-bottom: 15px; padding-left: 0; margin: 0 auto 30px; }
+            .hero-actions { justify-content: center; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .hero-text h1 span { font-size: 3.2rem; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed; top: 70px; left: 0; width: 100%;
+                background: rgba(2, 6, 23, 0.98);
+                flex-direction: column; padding: 30px;
+                transform: translateY(-150%); transition: 0.3s;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            }
+            .nav-menu.active { transform: translateY(0); }
+            .mobile-toggle { display: block; }
+            
+            .section-header h2 { font-size: 1.8rem; }
+            .arabic { font-size: 1.8rem; }
+            
+            .cta-box, .quote-box { padding: 40px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Stars -->
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="moon-glow"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-moon"></i>
+                YukPuasa<span style="color: var(--primary);">Bareng</span>
+            </a>
+            <nav>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#home">Beranda</a>
+                    <a href="#rukun">Rukun</a>
+                    <a href="#tips">Tips</a>
+                    <!-- Tombol WA dalam Menu -->
+                    <a href="https://chat.whatsapp.com/DOwwuWcl4OiL5uE7yhjIeT?mode=gi_t" class="btn-whatsapp" style="padding: 8px 20px; font-size: 0.85rem;">
+                        <i class="fa-brands fa-whatsapp"></i> Join Grup
+                    </a>
+                </div>
+            </nav>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="bismillah">Bismillaahir Rahmaanir Rahiim</span>
+                    <h1>Selamat Datang <br><span>Bulan Ramadhan</span></h1>
+                    <p class="hero-desc">Bulan penuh berkah, bulan pengampunan. Mari persiapkan diri menyambut tamu agung dengan hati yang bersih dan niat yang tulus.</p>
+                    
+                    <div class="hero-actions">
+                        <a href="https://chat.whatsapp.com/DOwwuWcl4OiL5uE7yhjIeT?mode=gi_t" class="btn btn-whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i> Join Grup WA
+                        </a>
+                        <a href="#rukun" class="btn btn-gold">
+                            <i class="fa-solid fa-star-and-crescent"></i> Pelajari Puasa
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="lantern-wrapper">
+                        <div class="lantern">
+                            <div class="lantern-light"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Section -->
+        <section>
+            <div class="container">
+                <div class="quote-box">
+                    <p class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ</p>
+                    <p class="translation">"Wahai orang-orang yang beriman, diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang-orang sebelum kamu agar kamu bertaqwa."</p>
+                    <p style="margin-top: 15px; color: var(--primary); font-weight: bold;">(QS. Al-Baqarah: 183)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="rukun">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Pilar-Pilar Puasa</h2>
+                    <p>Pengetahuan dasar agar ibadah puasa kita sah dan sempurna.</p>
+                </div>
+                
+                <div class="grid-3">
+                    <div class="card feature-card">
+                        <div class="icon-box"><i class="fa-solid fa-hand-fist"></i></div>
+                        <h3>Niat</h3>
+                        <p>Hati yang menetapkan untuk melakukan ibadah puasa karena Allah SWT.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="icon-box"><i class="fa-solid fa-sun"></i></div>
+                        <h3>Imsak</h3>
+                        <p>Menahan diri dari segala hal yang membatalkan mulai terbit fajar.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="icon-box"><i class="fa-solid fa-moon"></i></div>
+                        <h3>Berbuka</h3>
+                        <p>Mengakhiri puasa saat matahari terbenam dengan memanjatkan doa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA WhatsApp Box -->
+        <section>
+            <div class="container">
+                <div class="cta-box">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 2.5rem; color: var(--wa-green); margin-bottom: 15px;"></i>
+                    <h2>Jangan Puasa Sendirian!</h2>
+                    <p>Bergabunglah dengan komunitas kami di WhatsApp. Kita saling mengingatkan sahur, berbagi rezeki, dan mempererat silaturahmi.</p>
+                    <a href="https://chat.whatsapp.com/DOwwuWcl4OiL5uE7yhjIeT?mode=gi_t" class="btn btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> Gabung Grup Sekarang
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section id="tips">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Tips Sehat Berpuasa</h2>
+                    <p>Panduan praktis menjaga kesehatan tubuh selama berpuasa.</p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="card">
+                        <div class="tip-img">
+                            <img src="https://picsum.photos/seed/waterglass/400/300" alt="Air Putih">
+                        </div>
+                        <div class="tip-content">
+                            <h3>Konsumsi Cukup Air</h3>
+                            <p>Bagi asupan 8 gelas air secara bertahap dari berbuka hingga sahur.</p>
+                            <a href="#" class="tip-link">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="tip-img">
+                            <img src="https://picsum.photos/seed/fruit/400/300" alt="Buah-buahan">
+                        </div>
+                        <div class="tip-content">
+                            <h3>Sahur Sehat</h3>
+                            <p>Pilih karbohidrat kompleks dan serat agar energi bertahan seharian.</p>
+                            <a href="#" class="tip-link">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="tip-img">
+                            <img src="https://picsum.photos/seed/pray/400/300" alt="Sholat Malam">
+                        </div>
+                        <div class="tip-content">
+                            <h3>Ibadah Malam</h3>
+                            <p>Manfaatkan waktu sepertiga malam untuk sholat tahajud dan witir.</p>
+                            <a href="#" class="tip-link">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>YukPuasaBareng</h2>
+                    <p>Membangun komunitas Muslim yang taat, saling mengingatkan dalam kebaikan, dan berbagi keberkahan Ramadhan.</p>
+                    <a href="https://chat.whatsapp.com/DOwwuWcl4OiL5uE7yhjIeT?mode=gi_t" class="btn btn-whatsapp" style="padding: 10px 20px; font-size: 0.85rem;">
+                        <i class="fa-brands fa-whatsapp"></i> Join Grup
+                    </a>
+                </div>
+                <div class="footer-social" style="text-align: right;">
+                    <h3 style="color: #fff; margin-bottom: 20px;">Sosial Media</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Yuk Puasa Bareng. Dibuat dengan niat tulus.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Generate Stars
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const starCount = 80; // Dikurangi sedikit agar tidak terlalu ramai
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 2 + 1; 
+                const duration = Math.random() * 3 + 2; 
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.setProperty('--duration', `${duration}s`);
+                container.appendChild(star);
+            }
+        }
+
+        // 2. Mobile Menu
+        function toggleMenu() {
+            const nav = document.getElementById('navMenu');
+            nav.classList.toggle('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', createStars);
+    </script>
+</body>
+</html>
